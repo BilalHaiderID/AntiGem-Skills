@@ -3,7 +3,7 @@
 A collection of plug-and-play AI agent skills ready for direct use in the **AntiGem Android IDE** and terminal.
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-AntiGem%20%7C%20Android%20%7C%20Termux-green.svg)](#quick-install)
+[![Platform](https://img.shields.io/badge/Platform-AntiGem%20%7C%20Android%20%7C%20Termux-green.svg)](#how-to-install-just-paste-the-link)
 
 ---
 
@@ -45,35 +45,43 @@ A suite of structured, evidence-only diagnostic skills powered by **`browser_mcp
 
 ---
 
-## Quick Install
+## How to Install (Just Paste the Link)
 
-Clone the repository inside AntiGem's terminal (Termux):
+No manual commands needed — just paste the repository link, a folder sublink, or a single skill link directly into your **AntiGem AI agent chat** and ask it to install.
 
-```bash
-git clone https://github.com/BilalHaiderID/AntiGem-Skills.git
-cd AntiGem-Skills
+### Install the Full Collection
+```text
+Install the skills from this GitHub repo:
+https://github.com/BilalHaiderID/AntiGem-Skills
 ```
 
-Install all skills from `smedia-diagnos/`:
-
-```bash
-mkdir -p ~/.gemini/config/skills
-cp -r smedia-diagnos/*-dignos-id ~/.gemini/config/skills/
+### Install a Folder (`smedia-diagnos`)
+```text
+Install all skills from this folder:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos
 ```
 
-Or install a single skill:
-
-```bash
-cp -r smedia-diagnos/instagram-dignos-id ~/.gemini/config/skills/
+### Install a Single Skill
+```text
+Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/instagram-dignos-id
+```
+```text
+Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/snapchat-dignos-id
+```
+```text
+Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/tiktok-dignos-id
 ```
 
-> After copying, start a new chat (or reload skills) in AntiGem so the agent detects the new `SKILL.md` files. Enable **Browser Automation MCP** (`browser_mcp`) before running any `smedia-diagnos` skill.
+> Enable **Browser Automation MCP** (`browser_mcp`) inside AntiGem before running any `smedia-diagnos` skill. Once installed, start a new chat (or reload skills) if the agent doesn't detect them immediately.
 
 ---
 
 ## Usage
 
-Ask your AntiGem agent directly in chat:
+Once installed, just ask your AntiGem agent directly in chat:
 
 - *"Diagnose this Instagram account: `@username`"*
 - *"Inspect this Snapchat link: `https://www.snapchat.com/@username`"*

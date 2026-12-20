@@ -78,24 +78,34 @@ Structured TikTok account & network diagnosis (`@username` or `tiktok.com/@usern
 
 ---
 
-## Installation
+## How to Install (Just Paste the Link)
+
+Just send the folder link or any single skill sublink to your **AntiGem AI agent** — the AI will fetch and install it for you automatically.
 
 ### Install All 3 Skills
-```bash
-git clone https://github.com/BilalHaiderID/AntiGem-Skills.git
-cd AntiGem-Skills
-mkdir -p ~/.gemini/config/skills
-cp -r smedia-diagnos/*-dignos-id ~/.gemini/config/skills/
+```text
+Install all skills from this folder:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos
 ```
 
 ### Install One Skill
-```bash
-cp -r smedia-diagnos/instagram-dignos-id ~/.gemini/config/skills/
-cp -r smedia-diagnos/snapchat-dignos-id  ~/.gemini/config/skills/
-cp -r smedia-diagnos/tiktok-dignos-id    ~/.gemini/config/skills/
-```
+- **Instagram:**
+  ```text
+  Install this skill:
+  https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/instagram-dignos-id
+  ```
+- **Snapchat:**
+  ```text
+  Install this skill:
+  https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/snapchat-dignos-id
+  ```
+- **TikTok:**
+  ```text
+  Install this skill:
+  https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/tiktok-dignos-id
+  ```
 
-Restart or open a new chat in AntiGem after copying.
+> Start a new chat (or reload skills) in AntiGem after installation so the agent picks up the new `SKILL.md` files.
 
 ---
 
