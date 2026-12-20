@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/antigem-skills-logo-classic.jpg" alt="AntiGem-Skills Logo" width="160" />
+
 # AntiGem-Skills
 
 **Plug-and-play AI agent skills built for the AntiGem Android IDE and terminal.**
