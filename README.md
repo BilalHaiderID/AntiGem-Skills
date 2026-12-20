@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/antigem-skills-logo-classic.jpg" alt="AntiGem-Skills Logo" width="160" />
+<img src="./assets/antigem-skills-logo-classic.png" alt="AntiGem-Skills Logo" width="220" />
 
 # AntiGem-Skills
 
