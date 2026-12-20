@@ -2,7 +2,7 @@
 
 > [← Back to `AntiGem-Skills` root README](../README.md)
 
-A plug-and-play collection of **AntiGem AI agent skills** for structured, evidence-only diagnosis of **Instagram**, **Snapchat**, and **TikTok** profiles using **`browser_mcp`**.
+A plug-and-play collection of **AntiGem AI agent skills** for structured, evidence-only diagnosis of **Facebook**, **Instagram**, **Snapchat**, and **TikTok** profiles using **`browser_mcp`**.
 
 ---
 
@@ -12,6 +12,8 @@ A plug-and-play collection of **AntiGem AI agent skills** for structured, eviden
 AntiGem-Skills/
 └── smedia-diagnos/                    # You are here
     ├── README.md                      # Suite overview, comparison & install guide
+    ├── facebook-dignos-id/
+    │   └── SKILL.md                   # 4-step Facebook profile, Reels & reactors skill
     ├── instagram-dignos-id/
     │   └── SKILL.md                   # 6-step Instagram account, network & likers skill
     ├── snapchat-dignos-id/
@@ -24,7 +26,15 @@ AntiGem-Skills/
 
 ## Included Skills
 
-### 1. [`instagram-dignos-id`](./instagram-dignos-id/SKILL.md)
+### 1. [`facebook-dignos-id`](./facebook-dignos-id/SKILL.md)
+Structured Facebook profile or Page diagnosis (`facebook.com/<username>`, `profile.php?id=<id>`, or `mibextid=...` share link).
+- **Workflow (4 steps):**
+  1. Clarifying intake (`ask_question`)
+  2. Lock tab & extract profile overview, About sub-tabs (including Sports/TV interests), Friends vs public `Following`, Reels views & Check-ins (`/map`)
+  3. Timeline post scan plus direct Reel/post inspection (comments, creator replies, video specs & `See who reacted to this` modal)
+  4. Structured analysis & report (themes, location clues, captions/links/audio, Reel skill, overlaps, reactors, female-linked activity & PKT/UK timestamps with `\u034f`/AM-PM integrity checks)
+
+### 2. [`instagram-dignos-id`](./instagram-dignos-id/SKILL.md)
 Structured Instagram account & network diagnosis (`@username` or `instagram.com/<username>`).
 - **Workflow (6 steps):**
   1. Clarifying intake (`ask_question`)
@@ -34,7 +44,7 @@ Structured Instagram account & network diagnosis (`@username` or `instagram.com/
   5. Post likers (`liked_by`) scan
   6. Structured analysis & report (themes, filming locations, captions/hashtags/audio/alt-text, editing skill, interactions & PKT/UK upload schedule)
 
-### 2. [`snapchat-dignos-id`](./snapchat-dignos-id/SKILL.md)
+### 3. [`snapchat-dignos-id`](./snapchat-dignos-id/SKILL.md)
 Structured Snapchat public profile & Spotlight diagnosis (`@username`, `snapchat.com/@username`, or `snapchat.com/add/<username>`).
 - **Workflow (4 steps):**
   1. Clarifying intake (`ask_question`)
@@ -42,7 +52,7 @@ Structured Snapchat public profile & Spotlight diagnosis (`@username`, `snapchat
   3. Spotlight pagination, individual video stats (`VideoObject` & `SocialMediaPosting`), comments & creator replies (`View X reply` threads), and active Public Story check
   4. Structured analysis & report (reach + viral-outlier-adjusted baseline, themes, location clues, captions, editing skill & PKT/UK upload schedule)
 
-### 3. [`tiktok-dignos-id`](./tiktok-dignos-id/SKILL.md)
+### 4. [`tiktok-dignos-id`](./tiktok-dignos-id/SKILL.md)
 Structured TikTok account & network diagnosis (`@username` or `tiktok.com/@username`).
 - **Workflow (4 steps):**
   1. Clarifying intake (`ask_question`)
@@ -54,19 +64,20 @@ Structured TikTok account & network diagnosis (`@username` or `tiktok.com/@usern
 
 ## Platform Capability Matrix
 
-| Feature | `instagram-dignos-id` | `snapchat-dignos-id` | `tiktok-dignos-id` |
-| --- | :---: | :---: | :---: |
-| Profile metadata & bio | Yes | Yes (public & basic private fields) | Yes |
-| Posts / videos & view counts | Yes (posts + reels) | Yes (Spotlight + active Public Story) | Yes |
-| Comments & creator replies | Yes | Yes (public Spotlight only) | Yes |
-| `Liked by author` hearts | Yes | — | — |
-| Individual post likers (`liked_by`) | Yes | — | No *(not exposed by TikTok)* |
-| Reposts tab | — | — | Yes |
-| Followers / following sample | Yes *(lazy-loaded)* | — | Yes *(if public)* |
-| Content themes & filming locations | Yes | Yes | Yes |
-| Captions, hashtags & audio/sound | Yes (+ `img.alt`) | Yes (captions vs AI descriptions) | Yes |
-| Editing & production skill rating | Yes | Yes | Yes |
-| Upload schedule (PKT & UK time) | Yes | Yes | Yes |
+| Feature | `facebook-dignos-id` | `instagram-dignos-id` | `snapchat-dignos-id` | `tiktok-dignos-id` |
+| --- | :---: | :---: | :---: | :---: |
+| Profile metadata & bio | Yes (+ About sub-tabs & interests) | Yes | Yes (public & basic private fields) | Yes |
+| Posts / videos & view counts | Yes (posts + Reels) | Yes (posts + reels) | Yes (Spotlight + active Public Story) | Yes |
+| Comments & creator replies | Yes | Yes | Yes (public Spotlight only) | Yes |
+| `Liked by author` hearts | — | Yes | — | — |
+| Individual post likers / reactors | Yes (`See who reacted to this`) | Yes (`liked_by`) | — | No *(not exposed by TikTok)* |
+| Reposts tab | — | — | — | Yes |
+| Check-ins / tagged map | Yes (`/map`) | — | — | — |
+| Friends / followers / following | Yes *(public `Following` if Friends hidden)* | Yes *(lazy-loaded)* | — | Yes *(if public)* |
+| Content themes & filming locations | Yes | Yes | Yes | Yes |
+| Captions, hashtags & audio/sound | Yes (+ Reel audio & AI labels) | Yes (+ `img.alt`) | Yes (captions vs AI descriptions) | Yes |
+| Editing & production skill rating | Yes | Yes | Yes | Yes |
+| Upload schedule (PKT & UK time) | Yes *(flags `\u034f` / AM-PM quirks)* | Yes | Yes | Yes |
 
 ---
 
@@ -74,7 +85,7 @@ Structured TikTok account & network diagnosis (`@username` or `tiktok.com/@usern
 
 - **AntiGem Android IDE** (or compatible agent environment supporting `SKILL.md` skills)
 - **Browser Automation MCP (`browser_mcp`)** enabled in AntiGem settings
-- For Instagram & TikTok scans, an active browser session opened by the user (and any login/CAPTCHA resolved by the user)
+- For Facebook, Instagram & TikTok scans, an active browser session opened by the user (and any login/CAPTCHA/checkpoint resolved by the user)
 
 ---
 
@@ -82,13 +93,18 @@ Structured TikTok account & network diagnosis (`@username` or `tiktok.com/@usern
 
 Just send the folder link or any single skill sublink to your **AntiGem AI agent** — the AI will fetch and install it for you automatically.
 
-### Install All 3 Skills
+### Install All 4 Skills
 ```text
 Install all skills from this folder:
 https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos
 ```
 
 ### Install One Skill
+- **Facebook:**
+  ```text
+  Install this skill:
+  https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/facebook-dignos-id
+  ```
 - **Instagram:**
   ```text
   Install this skill:
@@ -111,6 +127,7 @@ https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos
 
 ## Example Prompts
 
+- *"Diagnose `https://www.facebook.com/<username>` — include About info, Reels, reactors, and activity timestamps."*
 - *"Diagnose `@username` on Instagram — focus on comments, post likers, and upload times."*
 - *"Check `https://www.snapchat.com/@username` for public Stories, Spotlight videos, and comments."*
 - *"Run a full TikTok diagnosis on `@username` including reposts, video editing skill, and PKT/UK schedule."*

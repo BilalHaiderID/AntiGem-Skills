@@ -15,6 +15,8 @@ AntiGem-Skills/
 ├── LICENSE                            # GNU General Public License v3.0
 └── smedia-diagnos/                    # Social Media Account Diagnostics suite
     ├── README.md                      # Detailed guide & hierarchy for smedia-diagnos
+    ├── facebook-dignos-id/
+    │   └── SKILL.md                   # Facebook profile, About, Reels, comments & reactors diagnosis
     ├── instagram-dignos-id/
     │   └── SKILL.md                   # Instagram account, network & likers diagnosis
     ├── snapchat-dignos-id/
@@ -29,7 +31,7 @@ AntiGem-Skills/
 
 ### [`smedia-diagnos/`](./smedia-diagnos/README.md) — Social Media Account Diagnostics
 
-A suite of structured, evidence-only diagnostic skills powered by **`browser_mcp`** for analyzing Instagram, Snapchat, and TikTok accounts directly inside AntiGem.
+A suite of structured, evidence-only diagnostic skills powered by **`browser_mcp`** for analyzing Facebook, Instagram, Snapchat, and TikTok accounts directly inside AntiGem.
 
 - **Clarifies first:** Every skill asks only missing preferences in one short prompt before scanning.
 - **Evidence-only reporting:** Covers profile metadata, content themes, filming location clues, captions/hashtags/audio, editing & production skill, comments & creator replies, network clues, and upload schedules (PKT & UK time).
@@ -37,6 +39,7 @@ A suite of structured, evidence-only diagnostic skills powered by **`browser_mcp
 
 | Skill | Platform | Key Capabilities |
 | --- | --- | --- |
+| [`facebook-dignos-id`](./smedia-diagnos/facebook-dignos-id/SKILL.md) | Facebook | Intro/About sub-tabs, Check-ins (`/map`), Friends/public `Following`, posts & Reels views, comments & creator replies, reactors (`See who reacted to this`), themes, locations, editing skill, timestamps (PKT & UK) |
 | [`instagram-dignos-id`](./smedia-diagnos/instagram-dignos-id/SKILL.md) | Instagram | Posts & reels views, comments, `Liked by author` hearts, creator replies, post likers (`liked_by`), followers/following mutuals, themes, locations, editing skill, upload schedule |
 | [`snapchat-dignos-id`](./smedia-diagnos/snapchat-dignos-id/SKILL.md) | Snapchat | Public profile metadata, active Public Story, Spotlight stats (`VideoObject` / `SocialMediaPosting`), Spotlight comments & creator replies, themes, locations, editing skill, upload schedule |
 | [`tiktok-dignos-id`](./smedia-diagnos/tiktok-dignos-id/SKILL.md) | TikTok | Posts, reposts, comments, creator replies, followers/following, themes, locations, sounds/hashtags, editing skill, upload schedule |
@@ -64,6 +67,10 @@ https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos
 ### Install a Single Skill
 ```text
 Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/facebook-dignos-id
+```
+```text
+Install this skill:
 https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/instagram-dignos-id
 ```
 ```text
@@ -83,6 +90,7 @@ https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/tiktok-
 
 Once installed, just ask your AntiGem agent directly in chat:
 
+- *"Diagnose this Facebook profile: `https://www.facebook.com/<username>`"*
 - *"Diagnose this Instagram account: `@username`"*
 - *"Inspect this Snapchat link: `https://www.snapchat.com/@username`"*
 - *"Analyze this TikTok profile: `@username`"*
