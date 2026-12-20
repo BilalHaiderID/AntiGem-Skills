@@ -13,6 +13,16 @@ A collection of plug-and-play AI agent skills ready for direct use in the **Anti
 AntiGem-Skills/
 ├── README.md                          # Main repository guide (you are here)
 ├── LICENSE                            # GNU General Public License v3.0
+├── smedia-compare/                    # Social Media Dual-Account Comparison suite
+│   ├── README.md                      # Scoring rubric, matrix & hierarchy for smedia-compare
+│   ├── facebook-compare-id/
+│   │   └── SKILL.md                   # Compare two Facebook profiles/Pages (0–100 score)
+│   ├── instagram-compare-id/
+│   │   └── SKILL.md                   # Compare two Instagram accounts (0–100 score)
+│   ├── snapchat-compare-id/
+│   │   └── SKILL.md                   # Compare two public Snapchat accounts (0–100 score)
+│   └── tiktok-compare-id/
+│       └── SKILL.md                   # Compare two TikTok accounts (0–100 score)
 └── smedia-diagnos/                    # Social Media Account Diagnostics suite
     ├── README.md                      # Detailed guide & hierarchy for smedia-diagnos
     ├── facebook-dignos-id/
@@ -28,6 +38,21 @@ AntiGem-Skills/
 ---
 
 ## Skill Collections
+
+### [`smedia-compare/`](./smedia-compare/README.md) — Social Media Dual-Account Comparison
+
+A suite of structured, evidence-only skills powered by **`browser_mcp`** to compare **two accounts on the same platform** (main vs backup/alt) and compute a transparent **`0–100` similarity score** with reasons **for and against** a match.
+
+| Skill | Platform | Key Comparison Signals |
+| --- | --- | --- |
+| [`facebook-compare-id`](./smedia-compare/facebook-compare-id/SKILL.md) | Facebook | Numeric FB ID era, naming/alias patterns, About & privacy signature, Friends/public `Following`, `"X others"` tag modals + 1-hop area check, posts/Reels, comments & reactors |
+| [`instagram-compare-id`](./smedia-compare/instagram-compare-id/SKILL.md) | Instagram | Handle/bio/Threads patterns, **`liked_by` post liker overlap**, commenters & `Liked by author`, Tagged tab, Followers/Following samples, audio/location tags & circular upload schedule |
+| [`snapchat-compare-id`](./smedia-compare/snapchat-compare-id/SKILL.md) | Snapchat | `dateCreated`/`dateModified` era, Bitmoji/avatar, active Story, Spotlight stats, raw captions vs AI descriptions, **`replyPosterId` comment/reply overlap** & circular upload schedule |
+| [`tiktok-compare-id`](./smedia-compare/tiktok-compare-id/SKILL.md) | TikTok | Handle/bio patterns, **Reposts overlap**, Followers/Following, commenters & replies, hashtags/sounds/POI, editing specs & 64-bit video ID upload schedule |
+
+👉 See **[`smedia-compare/README.md`](./smedia-compare/README.md)** for the full hierarchy, 100-point scoring rubric, verdict bands, signal matrix, and examples.
+
+---
 
 ### [`smedia-diagnos/`](./smedia-diagnos/README.md) — Social Media Account Diagnostics
 
@@ -58,13 +83,39 @@ Install the skills from this GitHub repo:
 https://github.com/BilalHaiderID/AntiGem-Skills
 ```
 
-### Install a Folder (`smedia-diagnos`)
-```text
-Install all skills from this folder:
-https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos
-```
+### Install a Folder
+- **`smedia-compare` (all 4 compare skills):**
+  ```text
+  Install all skills from this folder:
+  https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-compare
+  ```
+- **`smedia-diagnos` (all 4 diagnostic skills):**
+  ```text
+  Install all skills from this folder:
+  https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos
+  ```
 
 ### Install a Single Skill
+
+**Compare Skills (`smedia-compare`):**
+```text
+Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-compare/facebook-compare-id
+```
+```text
+Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-compare/instagram-compare-id
+```
+```text
+Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-compare/snapchat-compare-id
+```
+```text
+Install this skill:
+https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-compare/tiktok-compare-id
+```
+
+**Diagnostic Skills (`smedia-diagnos`):**
 ```text
 Install this skill:
 https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/facebook-dignos-id
@@ -82,7 +133,7 @@ Install this skill:
 https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/tiktok-dignos-id
 ```
 
-> Enable **Browser Automation MCP** (`browser_mcp`) inside AntiGem before running any `smedia-diagnos` skill. Once installed, start a new chat (or reload skills) if the agent doesn't detect them immediately.
+> Enable **Browser Automation MCP** (`browser_mcp`) inside AntiGem before running any `smedia-compare` or `smedia-diagnos` skill. Once installed, start a new chat (or reload skills) if the agent doesn't detect them immediately.
 
 ---
 
@@ -90,6 +141,10 @@ https://github.com/BilalHaiderID/AntiGem-Skills/tree/main/smedia-diagnos/tiktok-
 
 Once installed, just ask your AntiGem agent directly in chat:
 
+- *"Compare these two Facebook profiles: `<url1>` vs `<url2>`"*
+- *"Are `@user1` and `@user2` the same person on Instagram?"*
+- *"Compare `https://www.snapchat.com/@user1` and `https://www.snapchat.com/@user2`"*
+- *"Compare `@user1` vs `@user2` on TikTok"*
 - *"Diagnose this Facebook profile: `https://www.facebook.com/<username>`"*
 - *"Diagnose this Instagram account: `@username`"*
 - *"Inspect this Snapchat link: `https://www.snapchat.com/@username`"*
